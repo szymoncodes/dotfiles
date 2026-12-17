@@ -20,6 +20,8 @@
 !.config/karabiner/karabiner.json
 !.config/nvim/
 !.config/nvim/*
+!.config/rex/
+!.config/rex/*
 !.config/scripts/
 !.config/scripts/*
 !.config/starship.toml
