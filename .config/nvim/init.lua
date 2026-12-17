@@ -50,6 +50,7 @@ vim.pack.add({
 	{ src = "https://github.com/quarto-dev/quarto-nvim" },
 	{ src = "https://github.com/jmbuhr/otter.nvim" },
 	{ src = "https://github.com/Vigemus/iron.nvim" },
+	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
 })
 
 -- Setting the colorscheme
@@ -171,16 +172,17 @@ require("mini.surround").setup()
 require("mini.pairs").setup()
 require("mini.icons").setup()
 require("mini.comment").setup()
+require("render-markdown").setup()
 require("noice").setup({
-  lsp = {
-    override = {
-      ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-      ["vim.lsp.util.stylize_markdown"] = true,
-    },
-  },
-  presets = {
-    lsp_doc_border = true,
-  },
+	lsp = {
+		override = {
+			["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+			["vim.lsp.util.stylize_markdown"] = true,
+		},
+	},
+	presets = {
+		lsp_doc_border = true,
+	},
 })
 require("snacks").setup({
 	bigfile = { enabled = true },
