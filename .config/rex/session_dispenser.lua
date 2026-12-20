@@ -9,11 +9,11 @@ rex.action({
 		local DIRS = {
 			HOME .. "/Documents",
 			HOME .. "/Documents/projects",
-			HOME,
+			HOME
 		}
 
 		local function create_item_info(roots)
-      --[[
+			--[[
       Given root directory paths find existing subdirectories and put them in a format readable by rex.ui.pick().
       ]]
 
@@ -35,7 +35,7 @@ rex.action({
 		end
 
 		local function get_sessions()
-      --[[
+			--[[
       Find labels and ids for all existing sessions.
       ]]
 
@@ -47,7 +47,7 @@ rex.action({
 		end
 
 		local function get_session_id(label)
-      --[[
+			--[[
       Given a label find the id of the session.
       ]]
 			local session_list = get_sessions()
@@ -58,7 +58,7 @@ rex.action({
 			end
 		end
 
-    -- Rex UI element asking the user to pick
+		-- Rex UI element asking the user to pick
 		local dir, why = rex.ui.pick({
 			title = "Open Directory",
 			placeholder = "Directory name ...",
@@ -70,7 +70,7 @@ rex.action({
 
 		local session_label = dir:match("([^/]+)$")
 
-    -- If session exists switch to it instead
+		-- If session exists switch to it instead
 		local session_list = get_sessions()
 		for _, info in ipairs(session_list) do
 			if info.label == session_label then
@@ -80,7 +80,7 @@ rex.action({
 			end
 		end
 
-    -- If session doesn't exist, create it
+		-- If session doesn't exist, create it
 		local reply, err = rex.call("session.create", {
 			label = session_label,
 			initial_windows = {
