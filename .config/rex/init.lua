@@ -2,6 +2,7 @@
 
 -- Loading custom actions
 require("session_dispenser")
+require("repo_travel")
 
 -- Config
 rex.bind("cmd+r", "client.config.reload")
@@ -14,10 +15,8 @@ rex.bind("cmd+x", "session.close")
 rex.bind("cmd+s", "session_dispenser")
 
 -- Tabs
-rex.bind("control+space>l", "client.tab.next")
-rex.bind("control+space>h", "client.tab.previous")
-rex.bind("control+space>x", "client.tab.close")
-rex.bind("control+space>c", "client.tab.new")
+rex.bind("cmd+shift+[", "client.tab.next")
+rex.bind("cmd+shift+]", "client.tab.previous")
 
 -- Panes
 rex.bind("control+space>f", "pane.zoom")
