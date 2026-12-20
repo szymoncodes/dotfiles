@@ -8,8 +8,8 @@ rex.action({
 
 		local DIRS = {
 			HOME .. "/Documents",
-			HOME .. "/.config",
 			HOME .. "/Documents/projects",
+			HOME,
 		}
 
 		local function create_item_info(roots)
